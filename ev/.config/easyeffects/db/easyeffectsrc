@@ -5,7 +5,7 @@ lastLoadedOutputPreset=Titresim
 inputDevice=alsa_input.usb-0600_USBFC1-00.mono-fallback
 
 [StreamOutputs]
-blocklist=rubyduck,WEBRTC VoiceEngine
+blocklist=rubyduck,WEBRTC VoiceEngine,Ducking,rubyduck_out
 mostUsedPresets=Titresim
 outputDevice=rubyduck_sistem
 plugins=stereo_tools#0,equalizer#0,limiter#0

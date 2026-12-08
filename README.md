@@ -8,7 +8,7 @@ Fedora + PipeWire ses ayarlarım: Easy Effects "Titresim" ön ayarı (GamePower 
 ```
 uygulamalar → Easy Effects (Titresim) → "Sistem sesi (Discord'da kısılır)" ─→ FL/FR ─┐
 Discord sesli sohbet → "Discord (müziği kısar)" ─────────────────────────→ RL/RR ─┤
-                                Ducking: LSP sidechain compressor + karıştırıcı → USBFC1
+                                Ducking: LSP sidechain compressor + karıştırıcı → seçili çıkış aygıtı
 ```
 
 Compressor'ün ana girişi sistem sesi, tetiği (sidechain) Discord'un sesi. Discord sessizken müziğe dokunmaz;
@@ -33,8 +33,12 @@ Hiçbir şey çalmıyorsa PipeWire düğümleri askıya alır (ses akarken ~%0,8
 Sonra **Discord › Ayarlar › Ses ve Görüntü › Çıkış Aygıtı = "Discord (müziği kısar)"** (şart; otomatik yönlendirme
 kuralı Discord sesten çıkıp girince tutmuyor).
 
-Not: filtre çıkışı `alsa_output.usb-0600_USBFC1-00.analog-stereo`'ya sabit. Başka ses kartında bu adı değiştir
-(`pactl list short sinks`).
+Filtre çıkışı sistemin seçili (varsayılan) aygıtını izler: panelden kulaklık/hoparlör değiştirmek yeter.
+Kısma yalnızca **Easy Effects açıkken** çalışır (sistem sesi filtreye Easy Effects üzerinden gelir).
+
+Sanal aygıtları (`rubyduck_in`, `rubyduck_sistem`, `rubyduck_discord`, `easyeffects_sink`) ses panelinden gizle:
+varsayılan yapılırlarsa ses döngüye girer. DankMaterialShell'de: `~/.local/state/dms/session.json` →
+`"hiddenOutputDeviceNames": ["rubyduck_in", "rubyduck_sistem", "rubyduck_discord", "easyeffects_sink"]`.
 
 ## Ayarlamak
 
@@ -56,7 +60,10 @@ Not: filtre çıkışı `alsa_output.usb-0600_USBFC1-00.analog-stereo`'ya sabit.
 - Stereo akışı 4 kanallı sink'e doğrudan bağlamak bir kanalı düşürüyor → araya stereo loopback.
 - Kanal adı `AUX0/AUX1` olunca filtreye ses ulaşmıyor; `RL/RR` çalışıyor.
 - PipeWire'ın builtin `noisegate`'inde tetik girişi yok → `pipewire-module-filter-chain-lv2` şart.
-- Easy Effects hariç listesini ön ayardan değil `easyeffectsrc`'deki `blocklist`'ten okuyor.
+- Easy Effects hariç listesini ön ayardan değil `easyeffectsrc`'deki `blocklist`'ten okuyor; `application.name`
+  (`rubyduck`) ile eşleşmiyor, filtre çıkışı için `Ducking` / `rubyduck_out` adları gerekli. Yoksa Easy Effects
+  filtre çıkışını kendine çeker → döngü.
+- `node.dont-reconnect` filtre çıkışını varsayılan aygıt değişince iki aygıta birden bağlı bırakıyor; kullanma.
 
 ## Kapatmak
 
