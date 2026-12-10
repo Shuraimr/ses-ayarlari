@@ -1,0 +1,13 @@
+[Unit]
+Description=Discord ducking zincirinde kopan ses bağlantılarını onarır
+After=filter-chain.service
+PartOf=filter-chain.service
+
+[Service]
+ExecStart=%h/.local/bin/rubyduck-koruma
+Restart=on-failure
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=filter-chain.service

@@ -10,6 +10,7 @@ find ev -type f | while read -r f; do
   [ -f "$hedef" ] && cp "$hedef" "$hedef.yedek"
   cp "$f" "$hedef"; echo "  ${f#ev/}"
 done
-systemctl --user enable --now filter-chain.service
+systemctl --user daemon-reload
+systemctl --user enable --now filter-chain.service rubyduck-koruma.service
 systemctl --user restart pipewire.service
 echo "Bitti. Discord › Ayarlar › Ses ve Görüntü › Çıkış Aygıtı = \"Discord (müziği kısar)\" seç."
