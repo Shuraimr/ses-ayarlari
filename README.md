@@ -63,7 +63,10 @@ varsayılan yapılırlarsa ses döngüye girer. DankMaterialShell'de: `~/.local/
 - Easy Effects hariç listesini ön ayardan değil `easyeffectsrc`'deki `blocklist`'ten okuyor; `application.name`
   (`rubyduck`) ile eşleşmiyor, filtre çıkışı için `Ducking` / `rubyduck_out` adları gerekli. Yoksa Easy Effects
   filtre çıkışını kendine çeker → döngü.
-- `node.dont-reconnect` filtre çıkışını varsayılan aygıt değişince iki aygıta birden bağlı bırakıyor; kullanma.
+- `node.dont-reconnect` kullanma: filtre çıkışını iki aygıta birden bağlı bırakıyor, loopback'lerde ise bağlantı bir an
+  kopunca loopback kendini kapatıyor ("Discord (müziği kısar)" ortadan kayboldu).
+- Filtre servisi yeniden başlarsa Easy Effects "Sistem sesi"ne kendiliğinden bağlanmıyor: Easy Effects'i yeniden aç ya da
+  `pw-link ee_soe_output_level:output_FL rubyduck_sistem:playback_FL` (FR için de).
 
 ## Kapatmak
 
